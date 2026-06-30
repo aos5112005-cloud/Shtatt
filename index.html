@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كافتريا التميز</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --bg: #15110d;
+    --surface: #1d1812;
+    --card: #251f17;
+    --border: #3c3325;
+    --gold: #b8874a;
+    --gold-light: #d9b06e;
+    --gold-dim: #b8874a1f;
+    --cream: #f2e9d8;
+    --text: #f1ece2;
+    --text-muted: #a89c87;
+    --green: #7a9b6e;
+    --red: #b6573f;
+    --radius: 14px;
+    --font-display: 'Reem Kufi', 'Cairo', sans-serif;
+    --font-body: 'Cairo', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .25s, color .25s;
+  }
+
+  body.light {
+    --bg: #f7f2e9;
+    --surface: #fffdf9;
+    --card: #f2ead9;
+    --border: #e2d4ba;
+    --cream: #2a2117;
+    --text: #261f16;
+    --text-muted: #8a7a64;
+  }
+  body.light .nav { background: rgba(255,253,249,0.92); }
+  body.light .login-overlay { background: rgba(20,15,10,0.6); }
+  body.light .login-box { background: linear-gradient(145deg, #ffffff, #f3efe9); }
+  body.light .login-box input { background: #fff; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(21,17,13,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 11px;
+    font-size: 1.25rem; font-weight: 600; color: var(--cream);
+    font-family: var(--font-display);
+    letter-spacing: .3px;
+    cursor: pointer;
+  }
+  .nav-brand .icon {
+    font-size: 1.15rem;
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: var(--gold-dim);
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--border);
+  }
+  .nav-actions { display: flex; gap: 8px; }
+  .btn {
+    padding: 9px 19px; border-radius: 10px;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: .2px;
+    transition: all .2s;
+  }
+  .btn-gold {
+    background: var(--gold); color: #15110d;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-outline:hover { background: var(--gold-dim); }
+  .btn-danger { background: var(--red); color: #fff; font-size: 0.8rem; padding: 6px 14px; }
+  .btn-success { background: var(--green); color: #fff; font-size: 0.8rem; padding: 6px 14px; }
+
+  /* ===== MENU PAGE ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 36px;
+    background: radial-gradient(ellipse at top, #b8874a16 0%, transparent 62%);
+  }
+  .hero-emoji {
+    font-size: 2.2rem; margin: 0 auto 18px;
+    width: 76px; height: 76px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: var(--gold-dim);
+    position: relative;
+  }
+  .hero-emoji::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px dashed var(--gold); opacity: .55;
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 2.5rem; font-weight: 600; color: var(--cream);
+    line-height: 1.25; letter-spacing: .2px;
+  }
+  .hero p {
+    color: var(--text-muted); margin-top: 10px; font-size: 0.92rem;
+    font-style: normal;
+  }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero .eyebrow::before, .hero .eyebrow::after {
+    content: ''; width: 22px; height: 1px; background: var(--gold); opacity: .6;
+  }
+
+  /* Category tabs */
+  .tabs-wrap {
+    overflow-x: auto; padding: 20px 16px 0;
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tabs {
+    display: flex; gap: 10px;
+    white-space: nowrap; min-width: max-content;
+  }
+  .tab {
+    padding: 8px 19px; border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text-muted);
+    cursor: pointer; font-family: var(--font-body);
+    font-size: 0.86rem; font-weight: 600;
+    transition: all .2s;
+  }
+  .tab.active {
+    border-color: var(--gold); color: var(--ink, #15110d);
+    background: var(--gold);
+  }
+  body.light .tab.active { color: #fff; }
+  .tab:hover:not(.active) {
+    border-color: var(--gold); color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* ===== SEARCH & FAVORITES BAR ===== */
+  .tools-bar {
+    display: flex; gap: 10px; align-items: center;
+    padding: 0 16px; margin-top: 18px; flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative; flex: 1; min-width: 180px;
+  }
+  .search-wrap input {
+    width: 100%; background: var(--surface);
+    border: 1.5px solid var(--border); color: var(--text);
+    border-radius: 12px; padding: 11px 42px 11px 16px;
+    font-family: var(--font-body); font-size: 0.9rem; outline: none;
+    transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: var(--gold); }
+  .search-wrap .search-icon {
+    position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 0.95rem; pointer-events: none;
+  }
+  .fav-toggle-btn {
+    white-space: nowrap; display: flex; align-items: center; gap: 6px;
+    padding: 10px 16px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--text-muted); cursor: pointer;
+    font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
+    transition: all .2s;
+  }
+  .fav-toggle-btn.active {
+    border-color: var(--gold); color: var(--gold); background: var(--gold-dim);
+  }
+  .item-fav-btn {
+    cursor: pointer; font-size: 1rem; vertical-align: middle;
+    margin-left: 8px; opacity: .55; transition: transform .15s, opacity .15s;
+    display: inline-block; user-select: none;
+  }
+  .item-fav-btn:hover { transform: scale(1.2); }
+  .item-fav-btn.active { opacity: 1; }
+
+  /* Items grid */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--cream); margin: 32px 16px 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::before {
+    content: ''; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  /* Professional menu table */
+  .menu-table-wrap {
+    margin: 0 16px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 8px 24px -16px rgba(0,0,0,.5);
+  }
+  .menu-table { width: 100%; border-collapse: collapse; }
+  .menu-table thead th {
+    text-align: right;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold);
+    background: var(--card);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-table thead th.col-price { text-align: left; }
+  .menu-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .menu-table tbody tr:last-child { border-bottom: none; }
+  .menu-table tbody tr:hover { background: var(--gold-dim); }
+  .item-name-cell { font-family: var(--font-body); }
+  .menu-table tbody tr.unavailable { opacity: .5; }
+  .menu-table td {
+    padding: 13px 16px;
+    vertical-align: top;
+    font-size: 0.88rem;
+  }
+  .menu-table td.col-price {
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .menu-table td.col-price span {
+    font-size: 0.68rem; font-weight: 400; color: var(--text-muted);
+  }
+  .item-name-cell { font-weight: 700; }
+  .item-desc {
+    font-size: 0.76rem; color: var(--text-muted);
+    margin-top: 3px; line-height: 1.5;
+  }
+  .badge-out {
+    display: inline-block; margin-right: 8px;
+    background: var(--red); color: #fff;
+    font-size: 0.62rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 50px;
+    vertical-align: middle;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center; padding: 60px 20px;
+    color: var(--text-muted); font-size: 1rem;
+  }
+  .empty .big { font-size: 3rem; margin-bottom: 12px; }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 30px 20px;
+    color: var(--text-muted); font-size: 0.8rem;
+    border-top: 1px solid var(--border); margin-top: 20px;
+  }
+
+  /* ===== ADMIN PAGE ===== */
+  .admin-wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .admin-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px; margin-bottom: 20px;
+  }
+  .admin-section h2 {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 18px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--text); border-radius: 10px;
+    padding: 10px 12px; font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem; outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 70px; }
+  .form-group select option { background: var(--card); }
+
+  /* emoji picker shortcut */
+  .emoji-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 8px;
+  }
+  .emoji-btn {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    font-size: 1.2rem; transition: all .15s;
+  }
+  .emoji-btn:hover { border-color: var(--gold); transform: scale(1.15); }
+
+  /* Items table */
+  .items-table { width: 100%; border-collapse: collapse; }
+  .items-table th {
+    text-align: right; font-size: 0.8rem;
+    color: var(--text-muted); padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .items-table td {
+    padding: 12px 12px; font-size: 0.88rem;
+    border-bottom: 1px solid #1e1e1e;
+    vertical-align: middle;
+  }
+  .items-table tr:last-child td { border-bottom: none; }
+  .items-table tr:hover td { background: var(--gold-dim); }
+
+  .tag {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 50px; font-size: 0.72rem; font-weight: 600;
+  }
+  .tag-available { background: #7a9b6e22; color: var(--green); }
+  .tag-unavailable { background: #b6573f22; color: var(--red); }
+
+  .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Categories manager */
+  .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-chip {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 50px; padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+  .cat-chip button {
+    background: none; border: none; color: var(--red);
+    cursor: pointer; font-size: 1rem; line-height: 1;
+  }
+
+  /* QR section */
+  .qr-box {
+    display: flex; gap: 30px; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  #qrcode {
+    background: #fff; padding: 16px; border-radius: 12px;
+    display: inline-block;
+  }
+  .qr-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .qr-info p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+  .qr-url {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 0.82rem; word-break: break-all;
+    color: var(--gold); margin: 10px 0;
+  }
+
+  /* Cafe settings */
+  .settings-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Responsive */
+  @media(max-width: 580px) {
+    .hero h1 { font-size: 1.8rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .settings-grid { grid-template-columns: 1fr; }
+    .qr-box { flex-direction: column; align-items: center; }
+    .menu-table thead th:nth-child(2), .menu-table td:nth-child(2) { display: none; }
+    .items-table th:nth-child(3), .items-table td:nth-child(3) { display: none; }
+  }
+
+  /* ===== ANNOUNCEMENT MARQUEE ===== */
+  .announce-bar {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    color: #15110d; overflow: hidden; white-space: nowrap;
+    padding: 9px 0; font-weight: 700; font-size: 0.85rem;
+    letter-spacing: .2px;
+  }
+  .announce-bar .announce-track {
+    display: inline-block; padding-right: 100%;
+    animation: marquee 18s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ===== CLOSED BAR ===== */
+  .closed-bar {
+    background: var(--red); color: #fff; text-align: center;
+    padding: 11px 16px; font-size: 0.88rem; font-weight: 700;
+  }
+  .closed-bar span { font-weight: 400; opacity: .9; }
+
+  /* ===== SPLASH SCREEN ===== */
+  .splash-screen {
+    position: fixed; inset: 0; z-index: 2000;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .splash-emoji {
+    font-size: 2.6rem; margin-bottom: 18px;
+    width: 92px; height: 92px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: var(--gold-dim);
+    position: relative;
+    animation: splashPop .7s cubic-bezier(.34,1.56,.64,1);
+  }
+  .splash-emoji::before {
+    content: ''; position: absolute; inset: 7px;
+    border: 1px dashed var(--gold); opacity: .55;
+    border-radius: 50%;
+  }
+  .splash-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem; font-weight: 600; color: var(--cream);
+    letter-spacing: .3px;
+    opacity: 0; animation: splashFadeUp .7s ease .15s forwards;
+  }
+  .splash-bar {
+    width: 140px; height: 3px; background: var(--border);
+    border-radius: 3px; margin-top: 22px; overflow: hidden;
+  }
+  .splash-bar::after {
+    content: ''; display: block; height: 100%; width: 0%;
+    background: var(--gold); border-radius: 3px;
+    animation: splashLoad 1.8s ease forwards;
+  }
+  @keyframes splashPop {
+    0% { transform: scale(.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes splashFadeUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes splashLoad {
+    0% { width: 0%; } 100% { width: 100%; }
+  }
+
+  /* ===== TOGGLE SWITCH (admin) ===== */
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 10px 0;
+  }
+  .switch-row + .switch-row { border-top: 1px solid var(--border); }
+  .switch-row .switch-label { font-size: 0.88rem; font-weight: 600; }
+  .switch-row .switch-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+  .switch {
+    position: relative; width: 46px; height: 26px; flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch-slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: var(--border); border-radius: 50px; transition: .2s;
+  }
+  .switch-slider::before {
+    content: ''; position: absolute; height: 20px; width: 20px;
+    right: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s;
+  }
+  .switch input:checked + .switch-slider { background: var(--gold); }
+  .switch input:checked + .switch-slider::before { transform: translateX(-20px); }
+
+  .days-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .day-chip {
+    padding: 7px 14px; border-radius: 50px; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--card);
+    color: var(--text-muted); font-size: 0.82rem; font-weight: 600;
+    transition: all .15s;
+  }
+  .day-chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+  .color-swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .color-swatch {
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; transition: all .15s;
+  }
+  .color-swatch.active { border-color: var(--text); transform: scale(1.1); }
+
+  .tag-hidden { background: #8a9aa022; color: var(--text-muted); }
+
+  /* Responsive */
+  @media(max-width: 580px) {
+    .splash-title { font-size: 1.4rem; }
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: #fff;
+    padding: 12px 24px; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 600;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s; z-index: 999;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Login overlay */
+  .login-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; backdrop-filter: blur(20px);
+  }
+  .login-box {
+    background: linear-gradient(145deg, #251f17, #15110d);
+    border: 1px solid #b8874a44;
+    border-radius: 20px; padding: 44px 36px;
+    width: 90%; max-width: 380px; text-align: center;
+    box-shadow: 0 0 60px #b8874a18, 0 24px 60px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .login-box::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, #b8874a22 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .login-icon {
+    width: 64px; height: 64px; margin: 0 auto 20px;
+    background: var(--gold-dim);
+    border: 1.5px solid #b8874a55;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+  }
+  .login-box h2 {
+    font-family: var(--font-display);
+    color: var(--cream); font-size: 1.4rem; font-weight: 600;
+    margin-bottom: 6px; letter-spacing: 0.5px;
+  }
+  .login-box > p {
+    color: var(--text-muted); font-size: 0.84rem; margin-bottom: 28px; line-height: 1.6;
+  }
+  .login-input-wrap {
+    position: relative; margin-bottom: 16px;
+  }
+  .login-input-icon {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 1rem; color: var(--text-muted); pointer-events: none;
+  }
+  .login-box input {
+    width: 100%; background: var(--bg);
+    border: 1.5px solid var(--border); color: var(--text);
+    border-radius: 12px; padding: 14px 42px 14px 14px;
+    font-family: var(--font-body); font-size: 0.95rem;
+    outline: none; text-align: right;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .login-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #b8874a18;
+  }
+  .login-box input::placeholder { color: #555; }
+  .login-box .btn {
+    width: 100%; padding: 14px;
+    font-size: 1rem; font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #15110d;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px #b8874a33;
+    transition: all .25s;
+  }
+  .login-box .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px #b8874a44;
+  }
+  .login-error {
+    color: var(--red); font-size: 0.82rem;
+    margin-top: 12px; display: none;
+    background: #b6573f11; border: 1px solid #b6573f33;
+    border-radius: 8px; padding: 8px 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash-screen" id="splashScreen">
+  <div class="splash-emoji" id="splashEmoji">🥪</div>
+  <div class="splash-title" id="splashTitle">كافتريا التميز</div>
+  <div class="splash-bar"></div>
+</div>
+
+<!-- MENU PAGE -->
+<div class="page active" id="pageMenu">
+  <div class="announce-bar" id="announceBar" style="display:none">
+    <div class="announce-track" id="announceTrack"></div>
+  </div>
+  <div class="closed-bar" id="closedBar" style="display:none"></div>
+
+  <nav class="nav">
+    <div class="nav-brand" id="brandClick" onclick="handleBrandTap()">
+      <span class="icon">🥪</span>
+      <span id="navCafeName">كافتريا التميز</span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-emoji" id="heroEmoji">🥪</div>
+    <div class="eyebrow">قائمة الطعام</div>
+    <h1 id="heroName">كافتريا التميز</h1>
+    <p id="heroDesc">اختر من قائمتنا الشهية 🍽️</p>
+  </div>
+
+  <div class="tools-bar">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="ابحث عن صنف..." oninput="onSearchInput()">
+      <span class="search-icon">🔍</span>
+    </div>
+    <button class="fav-toggle-btn" id="favToggleBtn" onclick="toggleFavOnly()">⭐ المفضلة</button>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs" id="categoryTabs">
+      <div class="tab active" data-cat="all" onclick="filterCat('all', this)">الكل</div>
+    </div>
+  </div>
+
+  <div id="menuContent"><div class="empty"><div class="big">⏳</div><p>جاري تحميل المنيو...</p></div></div>
+
+  <footer class="footer">
+    <p id="footerText">استمتع بوقتك معنا ❤️</p>
+  </footer>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="pageAdmin">
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="icon">⚙️</span>
+      <span>لوحة التحكم</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="showMenu()">👁 عرض المنيو</button>
+      <button class="btn btn-gold" onclick="logout()">خروج</button>
+    </div>
+  </nav>
+
+  <div class="admin-wrap">
+
+    <!-- Cafe Settings -->
+    <div class="admin-section">
+      <h2>⚙️ إعدادات الكافتريا</h2>
+      <div class="settings-grid">
+        <div class="form-group">
+          <label>اسم الكافتريا</label>
+          <input type="text" id="setCafeName" placeholder="اسم الكافتريا">
+        </div>
+        <div class="form-group">
+          <label>وصف قصير</label>
+          <input type="text" id="setCafeDesc" placeholder="وصف الكافتريا">
+        </div>
+        <div class="form-group">
+          <label>إيموجي الكافتريا</label>
+          <input type="text" id="setCafeEmoji" placeholder="☕" maxlength="4">
+        </div>
+        <div class="form-group">
+          <label>نص الفوتر</label>
+          <input type="text" id="setCafeFooter" placeholder="استمتع بوقتك...">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-gold" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="admin-section">
+      <h2>🎨 المظهر</h2>
+      <div class="switch-row">
+        <div>
+          <div class="switch-label">الوضع الداكن</div>
+          <div class="switch-sub">التبديل بين الوضع الداكن والفاتح للموقع</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setDarkMode" onchange="onThemeChange()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div style="margin-top:14px">
+        <label style="font-size:.82rem;color:var(--text-muted);font-weight:600">اللون الرئيسي</label>
+        <div class="color-swatches" id="colorSwatches"></div>
+      </div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div class="admin-section">
+      <h2>🚀 شاشة البداية</h2>
+      <div class="switch-row">
+        <div>
+          <div class="switch-label">تفعيل شاشة الترحيب</div>
+          <div class="switch-sub">تظهر عند فتح الموقع لمدة ثانيتين قبل الانتقال للمنيو</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setSplashEnabled" onchange="saveSplash()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Announcement -->
+    <div class="admin-section">
+      <h2>📢 الشريط الإعلاني</h2>
+      <div class="switch-row">
+        <div>
+          <div class="switch-label">إظهار الشريط الإعلاني</div>
+          <div class="switch-sub">شريط متحرك أعلى المنيو لعرض العروض</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setAnnounceEnabled" onchange="saveAnnouncement()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="form-row full" style="margin-top:8px">
+        <div class="form-group">
+          <label>نص الإعلان</label>
+          <input type="text" id="setAnnounceText" placeholder="🎉 خصم 20% على جميع المشروبات الباردة!" oninput="saveAnnouncement()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Working Hours -->
+    <div class="admin-section">
+      <h2>🕒 ساعات العمل</h2>
+      <div class="switch-row">
+        <div>
+          <div class="switch-label">تفعيل ساعات العمل</div>
+          <div class="switch-sub">إظهار شريط "مغلقة الآن" خارج أوقات العمل</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setHoursEnabled" onchange="saveWorkHours()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="form-row" style="margin-top:10px">
+        <div class="form-group">
+          <label>وقت الفتح</label>
+          <input type="time" id="setOpenTime" onchange="saveWorkHours()">
+        </div>
+        <div class="form-group">
+          <label>وقت الإغلاق</label>
+          <input type="time" id="setCloseTime" onchange="saveWorkHours()">
+        </div>
+      </div>
+      <div>
+        <label style="font-size:.82rem;color:var(--text-muted);font-weight:600">أيام العمل</label>
+        <div class="days-grid" id="daysGrid"></div>
+      </div>
+    </div>
+
+
+    <!-- Add Item -->
+    <div class="admin-section">
+      <h2>➕ إضافة صنف جديد</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>اسم الصنف *</label>
+          <input type="text" id="inName" placeholder="مثال: قهوة تركية">
+        </div>
+        <div class="form-group">
+          <label>التصنيف</label>
+          <select id="inCat">
+            <option value="">بدون تصنيف</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>السعر (جنيه) *</label>
+          <input type="number" id="inPrice" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label>الإيموجي (صورة الصنف)</label>
+          <input type="text" id="inEmoji" placeholder="☕" maxlength="4">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>وصف الصنف (اختياري)</label>
+          <textarea id="inDesc" placeholder="وصف مختصر..."></textarea>
+        </div>
+      </div>
+      <div class="emoji-grid" id="emojiPicker"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+        <button class="btn btn-gold" onclick="addItem()">➕ إضافة الصنف</button>
+        <label style="font-size:.85rem; color:var(--text-muted); display:flex; align-items:center; gap:6px; cursor:pointer">
+          <input type="checkbox" id="inAvailable" checked> متاح حالياً
+        </label>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="admin-section">
+      <h2>📂 إدارة التصنيفات</h2>
+      <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap">
+        <input type="text" id="newCatName" placeholder="اسم التصنيف الجديد"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();addCategory();}"
+          style="background:var(--card);border:1.5px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px;font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;flex:1;min-width:150px">
+        <button class="btn btn-gold" onclick="addCategory()">إضافة</button>
+      </div>
+      <div class="cat-list" id="catList"></div>
+    </div>
+
+    <!-- Items List -->
+    <div class="admin-section">
+      <h2>📋 قائمة الأصناف (<span id="itemCount">0</span>)</h2>
+      <div style="overflow-x:auto">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>الصنف</th>
+              <th>التصنيف</th>
+              <th>السعر</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QR Code -->
+    <div class="admin-section">
+      <h2>📱 كيو آر كود المنيو</h2>
+      <div class="qr-box">
+        <div>
+          <div id="qrcode"></div>
+          <button class="btn btn-gold" style="margin-top:12px; width:100%"
+            onclick="downloadQR()">⬇ تحميل الـ QR</button>
+        </div>
+        <div class="qr-info">
+          <h3>كيف يعمل؟</h3>
+          <p>
+            امسح هذا الكيو آر كود بكاميرا هاتفك<br>
+            سيفتح مباشرةً صفحة المنيو الخاصة بك 🎉<br><br>
+            <strong style="color:var(--gold)">ملاحظة:</strong><br>
+            الكيو آر يشير إلى الصفحة الحالية.<br>
+            عند الاستضافة على الإنترنت سيعمل مع جميع الزبائن.
+          </p>
+          <div class="qr-url" id="qrUrlDisplay"></div>
+          <button class="btn btn-outline" onclick="copyLink()">📋 نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay" style="display:none">
+  <div class="login-box">
+    <div class="login-icon">🔐</div>
+    <h2>لوحة التحكم</h2>
+    <p>أدخل كلمة المرور للوصول إلى الإعدادات</p>
+    <div class="login-input-wrap">
+      <span class="login-input-icon">🔑</span>
+      <input type="password" id="pwInput" placeholder="••••••••"
+        onkeydown="if(event.key==='Enter') checkLogin()">
+    </div>
+    <button class="btn btn-gold" onclick="checkLogin()">دخول</button>
+    <div class="login-error" id="loginErr">⚠️ كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA ============
+const PASS_KEY = 'cafe_admin_pass';
+const DATA_KEY = 'cafe_data';
+
+const defaultData = {
+  settings: {
+    name: 'كافتريا التميز',
+    desc: 'اختر من قائمتنا الشهية 🍽️',
+    emoji: '🥪',
+    footer: 'استمتع بوقتك معنا ❤️',
+    password: '1234',
+    theme: 'dark',
+    primaryColor: '#b8874a',
+    splashEnabled: true,
+    announceEnabled: false,
+    announceText: '🎉 خصم 20% على جميع المشروبات الباردة!',
+    hoursEnabled: false,
+    openTime: '09:00',
+    closeTime: '23:00',
+    workDays: [0,1,2,3,4,5,6]
+  },
+  categories: ['مشروبات ساخنة', 'مشروبات باردة', 'وجبات', 'حلويات'],
+  items: [
+    { id: 1, name: 'قهوة تركية', cat: 'مشروبات ساخنة', price: 500, emoji: '☕', desc: 'قهوة تركية أصيلة', available: true, hidden: false },
+    { id: 2, name: 'كابتشينو', cat: 'مشروبات ساخنة', price: 800, emoji: '☕', desc: '', available: true, hidden: false },
+    { id: 3, name: 'عصير برتقال', cat: 'مشروبات باردة', price: 600, emoji: '🍊', desc: 'طازج يومياً', available: true, hidden: false },
+    { id: 4, name: 'برجر دجاج', cat: 'وجبات', price: 2500, emoji: '🍔', desc: 'برجر دجاج مع صلصة خاصة', available: true, hidden: false },
+    { id: 5, name: 'كيك شوكولاتة', cat: 'حلويات', price: 700, emoji: '🍰', desc: '', available: false, hidden: false },
+  ]
+};
+
+let data = JSON.parse(JSON.stringify(defaultData)); // safe in-memory default until shared data loads
+let editingId = null;
+let dataLoaded = false;
+
+// Some browsers (e.g. Chrome when a file is opened directly via file://)
+// block access to localStorage entirely and throw on *every* call,
+// including getItem/setItem. We detect that once up front and fall back
+// to a safe in-memory store so the app keeps working either way.
+let storageAvailable = true;
+try {
+  const testKey = '__cafe_storage_test__';
+  localStorage.setItem(testKey, '1');
+  localStorage.removeItem(testKey);
+} catch (err) {
+  storageAvailable = false;
+  console.warn('localStorage غير متاح (ربما الملف مفتوح مباشرة من الجهاز)، سيتم استخدام تخزين مؤقت بالذاكرة فقط.', err);
+}
+let memoryStore = {};
+
+function storageGet(key) {
+  if (storageAvailable) return localStorage.getItem(key);
+  return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+}
+
+function storageSet(key, value) {
+  if (storageAvailable) { localStorage.setItem(key, value); return; }
+  memoryStore[key] = value;
+}
+
+async function loadData() {
+  try {
+    const raw = storageGet(DATA_KEY);
+    if (!raw) throw new Error('no saved data');
+    const loaded = JSON.parse(raw);
+    data = loaded;
+    data.settings = Object.assign({}, defaultData.settings, data.settings || {});
+    // Guard against older saved data that might be missing these arrays
+    if (!Array.isArray(data.categories)) data.categories = JSON.parse(JSON.stringify(defaultData.categories));
+    if (!Array.isArray(data.items)) data.items = JSON.parse(JSON.stringify(defaultData.items));
+    data.items.forEach(i => { if (typeof i.hidden === 'undefined') i.hidden = false; });
+  } catch (err) {
+    // No saved data yet (first run) or a storage error — fall back to defaults
+    console.warn('لا توجد بيانات محفوظة بعد، سيتم استخدام البيانات الافتراضية', err);
+    data = JSON.parse(JSON.stringify(defaultData));
+  }
+  dataLoaded = true;
+}
+
+async function save() {
+  try {
+    storageSet(DATA_KEY, JSON.stringify(data));
+    if (!storageAvailable) {
+      toast('⚠️ التغييرات محفوظة مؤقتاً فقط (لن تبقى بعد إغلاق الصفحة) لأن المتصفح منع التخزين الدائم على هذا الملف');
+    }
+  } catch (err) {
+    console.error(err);
+    toast('⚠️ حصل خطأ في حفظ البيانات، حاولي تاني');
+  }
+}
+
+// ============ PAGES ============
+function showMenu() {
+  document.getElementById('pageAdmin').classList.remove('active');
+  document.getElementById('pageMenu').classList.add('active');
+  renderMenu();
+}
+
+// Secret admin access: tap cafe name 4 times within 2 seconds
+let secretTapCount = 0;
+let secretTapTimer = null;
+
+function handleBrandTap() {
+  secretTapCount++;
+
+  if (secretTapTimer) clearTimeout(secretTapTimer);
+  secretTapTimer = setTimeout(() => {
+    secretTapCount = 0;
+  }, 2000);
+
+  if (secretTapCount >= 4) {
+    secretTapCount = 0;
+    clearTimeout(secretTapTimer);
+    showAdmin();
+  }
+}
+
+function showAdmin() {
+  document.getElementById('loginOverlay').style.display = 'flex';
+  document.getElementById('pwInput').value = '';
+  document.getElementById('loginErr').style.display = 'none';
+  setTimeout(() => document.getElementById('pwInput').focus(), 100);
+}
+
+function checkLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === data.settings.password) {
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('pageMenu').classList.remove('active');
+    document.getElementById('pageAdmin').classList.add('active');
+    renderAdmin();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function logout() {
+  showMenu();
+}
+
+// ============ FAVORITES (localStorage, per device) ============
+const FAV_KEY = 'cafe_favorites';
+function getFavorites() {
+  try { return JSON.parse(storageGet(FAV_KEY)) || []; }
+  catch { return []; }
+}
+function setFavorites(arr) {
+  storageSet(FAV_KEY, JSON.stringify(arr));
+}
+function isFavorite(id) {
+  return getFavorites().includes(id);
+}
+function toggleFavorite(id) {
+  let favs = getFavorites();
+  if (favs.includes(id)) favs = favs.filter(f => f !== id);
+  else favs.push(id);
+  setFavorites(favs);
+  renderItems();
+}
+let favOnly = false;
+function toggleFavOnly() {
+  favOnly = !favOnly;
+  document.getElementById('favToggleBtn').classList.toggle('active', favOnly);
+  renderItems();
+}
+
+// ============ THEME ============
+function applyTheme() {
+  const s = data.settings;
+  document.body.classList.toggle('light', s.theme === 'light');
+  const root = document.documentElement.style;
+  root.setProperty('--gold', s.primaryColor || '#b8874a');
+  root.setProperty('--gold-light', lightenColor(s.primaryColor || '#b8874a', 20));
+  root.setProperty('--gold-dim', (s.primaryColor || '#b8874a') + '22');
+}
+function lightenColor(hex, percent) {
+  try {
+    const num = parseInt(hex.replace('#',''), 16);
+    let r = (num >> 16) + Math.round(255 * percent / 100);
+    let g = ((num >> 8) & 0x00FF) + Math.round(255 * percent / 100);
+    let b = (num & 0x0000FF) + Math.round(255 * percent / 100);
+    r = Math.min(255, r); g = Math.min(255, g); b = Math.min(255, b);
+    return '#' + (0x1000000 + r*0x10000 + g*0x100 + b).toString(16).slice(1);
+  } catch { return hex; }
+}
+
+// ============ ANNOUNCEMENT BAR ============
+function renderAnnouncement() {
+  const s = data.settings;
+  const bar = document.getElementById('announceBar');
+  const track = document.getElementById('announceTrack');
+  if (s.announceEnabled && s.announceText) {
+    bar.style.display = 'block';
+    track.textContent = s.announceText;
+  } else {
+    bar.style.display = 'none';
+  }
+}
+
+// ============ WORKING HOURS / CLOSED BAR ============
+function renderClosedBar() {
+  const s = data.settings;
+  const bar = document.getElementById('closedBar');
+  if (!s.hoursEnabled) { bar.style.display = 'none'; return; }
+
+  const now = new Date();
+  const day = now.getDay();
+  const workDays = s.workDays || [0,1,2,3,4,5,6];
+  const [oh, om] = (s.openTime || '09:00').split(':').map(Number);
+  const [ch, cm] = (s.closeTime || '23:00').split(':').map(Number);
+  const openMin = oh * 60 + om;
+  const closeMin = ch * 60 + cm;
+  const curMin = now.getHours() * 60 + now.getMinutes();
+
+  let isOpen;
+  if (closeMin > openMin) {
+    isOpen = workDays.includes(day) && curMin >= openMin && curMin < closeMin;
+  } else {
+    // overnight hours (closing after midnight)
+    isOpen = workDays.includes(day) && (curMin >= openMin || curMin < closeMin);
+  }
+
+  if (isOpen) {
+    bar.style.display = 'none';
+  } else {
+    bar.style.display = 'block';
+    bar.innerHTML = `🔴 الكافتريا مغلقة الآن <span>— نرحب بكم بدءاً من الساعة ${s.openTime}</span>`;
+  }
+}
+
+// ============ MENU RENDER ============
+let currentCat = 'all';
+let searchQuery = '';
+
+function onSearchInput() {
+  searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+  renderItems();
+}
+
+function renderMenu() {
+  const s = data.settings;
+  document.getElementById('navCafeName').textContent = s.name;
+  document.getElementById('heroName').textContent = s.name;
+  document.getElementById('heroDesc').textContent = s.desc;
+  document.getElementById('heroEmoji').textContent = s.emoji;
+  document.getElementById('footerText').textContent = s.footer;
+  document.title = s.name;
+
+  applyTheme();
+  renderAnnouncement();
+  renderClosedBar();
+
+  // Tabs
+  const tabsEl = document.getElementById('categoryTabs');
+  tabsEl.innerHTML = `<div class="tab ${currentCat==='all'?'active':''}" data-cat="all" onclick="filterCat('all',this)">الكل</div>`;
+  data.categories.forEach(c => {
+    const active = currentCat === c ? 'active' : '';
+    tabsEl.innerHTML += `<div class="tab ${active}" data-cat="${c}" onclick="filterCat('${c}',this)">${c}</div>`;
+  });
+
+  renderItems();
+}
+
+function filterCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderItems();
+}
+
+function renderItems() {
+  const content = document.getElementById('menuContent');
+  let filtered = data.items.filter(i => !i.hidden);
+
+  if (currentCat !== 'all') filtered = filtered.filter(i => i.cat === currentCat);
+  if (searchQuery) filtered = filtered.filter(i => i.name.toLowerCase().includes(searchQuery));
+  if (favOnly) {
+    const favs = getFavorites();
+    filtered = filtered.filter(i => favs.includes(i.id));
+  }
+
+  if (!filtered.length) {
+    const msg = favOnly ? 'لا توجد أصناف في المفضلة' :
+      (searchQuery ? 'لا توجد نتائج مطابقة للبحث' : 'لا توجد أصناف في هذا التصنيف');
+    content.innerHTML = `<div class="empty"><div class="big">🍽️</div><p>${msg}</p></div>`;
+    return;
+  }
+
+  let html = '';
+
+  if (currentCat === 'all' && !searchQuery && !favOnly) {
+    // Group by category
+    const groups = {};
+    const uncatKey = '—';
+    filtered.forEach(item => {
+      const key = item.cat || uncatKey;
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(item);
+    });
+
+    Object.entries(groups).forEach(([cat, items]) => {
+      html += `<div class="section-title">${cat}</div>`;
+      html += menuTableHTML(items);
+    });
+  } else {
+    html += menuTableHTML(filtered);
+  }
+
+  content.innerHTML = html;
+}
+
+function menuTableHTML(items) {
+  let rows = '';
+  items.forEach(item => rows += itemRowHTML(item));
+  return `
+    <div class="menu-table-wrap">
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th>الصنف</th>
+            <th>الوصف</th>
+            <th class="col-price">السعر</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function itemRowHTML(item) {
+  const fav = isFavorite(item.id);
+  return `
+    <tr class="${item.available ? '' : 'unavailable'}">
+      <td class="item-name-cell">
+        <span class="item-fav-btn ${fav ? 'active' : ''}" onclick="toggleFavorite(${item.id})" title="إضافة للمفضلة">${fav ? '⭐' : '☆'}</span>${!item.available ? '<span class="badge-out">نفد</span>' : ''}${item.name}
+      </td>
+      <td>${item.desc ? `<span class="item-desc">${item.desc}</span>` : '—'}</td>
+      <td class="col-price">${Number(item.price).toLocaleString()} <span>جنيه</span></td>
+    </tr>`;
+}
+
+// ============ ADMIN RENDER ============
+const EMOJIS = ['☕','🍵','🧋','🥤','🍹','🍺','🥛','🧃','🍔','🍕','🌮','🌯','🥗','🍜','🍝','🍣','🍱','🥪','🍟','🌭','🍗','🥩','🍛','🍲','🥣','🍞','🥐','🧆','🥞','🍳','🥚','🧀','🥑','🫔','🍰','🎂','🍩','🍪','🍫','🍬','🍦','🍨','🧁','🍮','🍭'];
+const COLOR_OPTIONS = ['#b8874a','#7a9b6e','#5b8def','#b6573f','#9b6fd6','#e3b341','#3aa6a6','#e0588f'];
+const DAY_NAMES = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+
+function renderAdmin() {
+  // Load settings
+  const s = data.settings;
+  document.getElementById('setCafeName').value = s.name;
+  document.getElementById('setCafeDesc').value = s.desc;
+  document.getElementById('setCafeEmoji').value = s.emoji;
+  document.getElementById('setCafeFooter').value = s.footer;
+
+  // Theme
+  document.getElementById('setDarkMode').checked = s.theme !== 'light';
+  renderColorSwatches();
+
+  // Splash
+  document.getElementById('setSplashEnabled').checked = !!s.splashEnabled;
+
+  // Announcement
+  document.getElementById('setAnnounceEnabled').checked = !!s.announceEnabled;
+  document.getElementById('setAnnounceText').value = s.announceText || '';
+
+  // Working hours
+  document.getElementById('setHoursEnabled').checked = !!s.hoursEnabled;
+  document.getElementById('setOpenTime').value = s.openTime || '09:00';
+  document.getElementById('setCloseTime').value = s.closeTime || '23:00';
+  renderDaysGrid();
+
+  // Emoji picker
+  const picker = document.getElementById('emojiPicker');
+  picker.innerHTML = EMOJIS.map(e =>
+    `<button class="emoji-btn" onclick="pickEmoji('${e}')" title="${e}">${e}</button>`
+  ).join('');
+
+  renderCatSelect();
+  renderCatList();
+  renderItemsTable();
+  generateQR();
+}
+
+function renderColorSwatches() {
+  const wrap = document.getElementById('colorSwatches');
+  const current = data.settings.primaryColor || '#b8874a';
+  wrap.innerHTML = COLOR_OPTIONS.map(c => `
+    <div class="color-swatch ${c.toLowerCase() === current.toLowerCase() ? 'active' : ''}"
+      style="background:${c}" onclick="pickColor('${c}')" title="${c}"></div>`).join('');
+}
+
+function pickColor(c) {
+  data.settings.primaryColor = c;
+  renderColorSwatches();
+  applyTheme();
+  save();
+  toast('تم تغيير اللون الرئيسي ✅');
+}
+
+function onThemeChange() {
+  data.settings.theme = document.getElementById('setDarkMode').checked ? 'dark' : 'light';
+  applyTheme();
+  save();
+  toast('تم تغيير المظهر ✅');
+}
+
+function renderDaysGrid() {
+  const wrap = document.getElementById('daysGrid');
+  const workDays = data.settings.workDays || [0,1,2,3,4,5,6];
+  wrap.innerHTML = DAY_NAMES.map((name, idx) => `
+    <div class="day-chip ${workDays.includes(idx) ? 'active' : ''}" onclick="toggleWorkDay(${idx})">${name}</div>`).join('');
+}
+
+function toggleWorkDay(idx) {
+  let workDays = data.settings.workDays || [0,1,2,3,4,5,6];
+  if (workDays.includes(idx)) workDays = workDays.filter(d => d !== idx);
+  else workDays = [...workDays, idx];
+  data.settings.workDays = workDays;
+  renderDaysGrid();
+  saveWorkHours();
+}
+
+function renderCatSelect() {
+  const sel = document.getElementById('inCat');
+  sel.innerHTML = '<option value="">بدون تصنيف</option>';
+  data.categories.forEach(c => {
+    sel.innerHTML += `<option value="${c}">${c}</option>`;
+  });
+}
+
+function renderCatList() {
+  const list = document.getElementById('catList');
+  if (!data.categories.length) {
+    list.innerHTML = '<span style="color:var(--text-muted);font-size:.85rem">لا توجد تصنيفات بعد</span>';
+    return;
+  }
+  list.innerHTML = data.categories.map(c => `
+    <div class="cat-chip">
+      <span>${c}</span>
+      <button onclick="removeCategory('${c}')" title="حذف">×</button>
+    </div>`).join('');
+}
+
+function renderItemsTable() {
+  const tbody = document.getElementById('itemsTableBody');
+  document.getElementById('itemCount').textContent = data.items.length;
+
+  if (!data.items.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:30px">لا توجد أصناف بعد</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.items.map(item => `
+    <tr>
+      <td>${item.emoji || '🍽️'} ${item.name}</td>
+      <td>${item.cat || '—'}</td>
+      <td>${Number(item.price).toLocaleString()} ج</td>
+      <td>
+        <span class="tag ${item.available ? 'tag-available' : 'tag-unavailable'}">
+          ${item.available ? 'متاح' : 'نفد'}
+        </span>
+        ${item.hidden ? '<span class="tag tag-hidden">مخفي</span>' : ''}
+      </td>
+      <td>
+        <div class="action-btns">
+          <button class="btn btn-outline" style="font-size:.75rem;padding:5px 10px"
+            onclick="toggleAvail(${item.id})">
+            ${item.available ? '🚫 إيقاف' : '✅ تفعيل'}
+          </button>
+          <button class="btn btn-outline" style="font-size:.75rem;padding:5px 10px"
+            onclick="toggleHidden(${item.id})">
+            ${item.hidden ? '👁 إظهار' : '🙈 إخفاء'}
+          </button>
+          <button class="btn btn-danger" onclick="deleteItem(${item.id})">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+// ============ ACTIONS ============
+async function saveSettings() {
+  data.settings.name = document.getElementById('setCafeName').value.trim() || data.settings.name;
+  data.settings.desc = document.getElementById('setCafeDesc').value.trim() || data.settings.desc;
+  data.settings.emoji = document.getElementById('setCafeEmoji').value.trim() || data.settings.emoji;
+  data.settings.footer = document.getElementById('setCafeFooter').value.trim() || data.settings.footer;
+  await save();
+  toast('تم حفظ الإعدادات ✅');
+}
+
+async function saveSplash() {
+  data.settings.splashEnabled = document.getElementById('setSplashEnabled').checked;
+  await save();
+  toast('تم حفظ إعداد شاشة البداية ✅');
+}
+
+async function saveAnnouncement() {
+  data.settings.announceEnabled = document.getElementById('setAnnounceEnabled').checked;
+  data.settings.announceText = document.getElementById('setAnnounceText').value.trim();
+  await save();
+}
+
+async function saveWorkHours() {
+  data.settings.hoursEnabled = document.getElementById('setHoursEnabled').checked;
+  data.settings.openTime = document.getElementById('setOpenTime').value || '09:00';
+  data.settings.closeTime = document.getElementById('setCloseTime').value || '23:00';
+  await save();
+  toast('تم حفظ ساعات العمل ✅');
+}
+
+function pickEmoji(e) {
+  document.getElementById('inEmoji').value = e;
+}
+
+async function addCategory() {
+  try {
+    const name = document.getElementById('newCatName').value.trim();
+    if (!name) return;
+    if (!Array.isArray(data.categories)) data.categories = [];
+    if (data.categories.includes(name)) { toast('التصنيف موجود مسبقاً ⚠️'); return; }
+    data.categories.push(name);
+    await save();
+    document.getElementById('newCatName').value = '';
+    renderCatSelect();
+    renderCatList();
+    toast('تم إضافة التصنيف ✅');
+  } catch (err) {
+    console.error('addCategory failed:', err);
+    toast('⚠️ حصل خطأ، حاولي تاني');
+  }
+}
+
+async function removeCategory(cat) {
+  if (!confirm(`هل تريد حذف تصنيف "${cat}"؟`)) return;
+  data.categories = data.categories.filter(c => c !== cat);
+  data.items.forEach(i => { if (i.cat === cat) i.cat = ''; });
+  await save();
+  renderCatSelect();
+  renderCatList();
+  renderItemsTable();
+  toast('تم حذف التصنيف');
+}
+
+async function addItem() {
+  const name = document.getElementById('inName').value.trim();
+  const price = parseFloat(document.getElementById('inPrice').value);
+  if (!name || !price) { toast('أدخل الاسم والسعر ⚠️'); return; }
+
+  const item = {
+    id: Date.now(),
+    name,
+    cat: document.getElementById('inCat').value,
+    price,
+    emoji: document.getElementById('inEmoji').value.trim() || '🍽️',
+    desc: document.getElementById('inDesc').value.trim(),
+    available: document.getElementById('inAvailable').checked,
+    hidden: false
+  };
+
+  data.items.push(item);
+  await save();
+
+  // Reset
+  ['inName','inPrice','inEmoji','inDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inAvailable').checked = true;
+  document.getElementById('inCat').value = '';
+
+  renderItemsTable();
+  toast('تم إضافة الصنف ✅');
+}
+
+async function toggleAvail(id) {
+  const item = data.items.find(i => i.id === id);
+  if (item) { item.available = !item.available; await save(); renderItemsTable(); }
+}
+
+async function toggleHidden(id) {
+  const item = data.items.find(i => i.id === id);
+  if (item) { item.hidden = !item.hidden; await save(); renderItemsTable(); }
+}
+
+async function deleteItem(id) {
+  if (!confirm('هل تريد حذف هذا الصنف؟')) return;
+  data.items = data.items.filter(i => i.id !== id);
+  await save();
+  renderItemsTable();
+  toast('تم حذف الصنف');
+}
+
+// ============ QR ============
+let qrInstance = null;
+
+function generateQR() {
+  const url = window.location.href.split('#')[0];
+  document.getElementById('qrUrlDisplay').textContent = url;
+
+  const qrEl = document.getElementById('qrcode');
+  qrEl.innerHTML = '';
+
+  qrInstance = new QRCode(qrEl, {
+    text: url,
+    width: 200,
+    height: 200,
+    colorDark: '#000000',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+function downloadQR() {
+  const canvas = document.querySelector('#qrcode canvas');
+  if (!canvas) return;
+  const link = document.createElement('a');
+  link.download = 'menu-qr.png';
+  link.href = canvas.toDataURL();
+  link.click();
+}
+
+function copyLink() {
+  const url = window.location.href.split('#')[0];
+  navigator.clipboard.writeText(url).then(() => toast('تم نسخ الرابط 📋'));
+}
+
+// ============ TOAST ============
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ============ INIT ============
+(async function init() {
+  await loadData();
+  renderMenu();
+  handleSplash();
+})();
+
+function handleSplash() {
+  const splash = document.getElementById('splashScreen');
+  if (!data.settings.splashEnabled) {
+    splash.style.display = 'none';
+    return;
+  }
+  document.getElementById('splashEmoji').textContent = data.settings.emoji || '🥪';
+  document.getElementById('splashTitle').textContent = data.settings.name || 'كافتريا التميز';
+  setTimeout(() => {
+    splash.classList.add('hide');
+    setTimeout(() => { splash.style.display = 'none'; }, 550);
+  }, 2000);
+}
+</script>
+</body>
+</html>
